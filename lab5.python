@@ -1,0 +1,32 @@
+def factorial(x):
+    if x <= 1:
+        return 1
+    return x * factorial(x - 1)
+
+term_abs = lambda x, i: (x ** (2 * i)) / factorial(2 * i)
+
+def exp_x(x, n):
+    total = 0
+    for i in range(n):
+        total += ((-1) ** i) * term_abs(x, i)
+    return total
+
+total_G = 0
+
+def calc_G_n(n, r):
+    """Recursively calculates G_n by adding r**n to the global total_G variable, handling positive terms."""
+    global total_G
+    if n < 0:
+        return
+    total_G += r ** n
+    calc_G_n(n - 1, r)
+
+if __name__ == "__main__":
+    x_val = float(input("x (Soru 2): "))
+    n_val = int(input("n (Soru 2): "))
+    print(exp_x(x_val, n_val))
+
+    r_val = float(input("r (Soru 3): "))
+    n_g_val = int(input("n (Soru 3): "))
+    calc_G_n(n_g_val, r_val)
+    print(total_G)
